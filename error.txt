@@ -1,0 +1,114 @@
+D:\Akhilesh\next-auth0-app>npm run dev
+
+> next-auth0-app@0.1.0 dev
+> next dev
+
+   ▲ Next.js 15.2.3
+   - Local:        http://localhost:3000
+   - Network:      http://172.21.128.1:3000
+   - Environments: .env.local
+
+ ✓ Starting...
+ ✓ Ready in 13.8s
+ ○ Compiling /profile ...
+ ✓ Compiled /profile in 17.9s (807 modules)
+ GET /profile 200 in 18814ms
+ ○ Compiling /_not-found ...
+ ✓ Compiled /_not-found in 1124ms (802 modules)
+ GET /.well-known/appspecific/com.chrome.devtools.json 404 in 1405ms
+ ○ Compiling /api/auth/me ...
+ ✓ Compiled /api/auth/me in 814ms (467 modules)
+ ✓ Compiled in 1246ms (352 modules)
+Error: Route "/api/auth/me" used `cookies().getAll()`. `cookies()` should be awaited before using its value. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at GET (src\app\api\auth\me\route.ts:10:36)
+   8 |   try {
+   9 |     await cookies();
+> 10 |     const session = await getSession();
+     |                                    ^
+  11 |
+  12 |     if (!session) {
+  13 |       return NextResponse.json(
+Error: Route "/api/auth/me" used `cookies().getAll()`. `cookies()` should be awaited before using its value. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at async GET (src\app\api\auth\me\route.ts:10:20)
+   8 |   try {
+   9 |     await cookies();
+> 10 |     const session = await getSession();
+     |                    ^
+  11 |
+  12 |     if (!session) {
+  13 |       return NextResponse.json(
+Error: Route "/api/auth/me" used `cookies().set('appSession', ...)`. `cookies()` should be awaited before using its value. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at async GET (src\app\api\auth\me\route.ts:10:20)
+   8 |   try {
+   9 |     await cookies();
+> 10 |     const session = await getSession();
+     |                    ^
+  11 |
+  12 |     if (!session) {
+  13 |       return NextResponse.json(
+ GET /api/auth/me 200 in 4021ms
+ GET /favicon.ico 200 in 4487ms
+ GET /profile 200 in 1050ms
+ GET /default-avatar.png 404 in 163ms
+ ⨯ The requested resource isn't a valid image for /default-avatar.png received text/html; charset=utf-8
+ GET /default-avatar.png 404 in 169ms
+ ⨯ The requested resource isn't a valid image for /default-avatar.png received text/html; charset=utf-8
+ ○ Compiling /api/user ...
+ ✓ Compiled /api/user in 1251ms (1084 modules)
+Error: Route "/api/user" used `cookies().getAll()`. `cookies()` should be awaited before using its value. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at GET (src\app\api\user\route.ts:13:36)
+  11 |   try {
+  12 |     await cookies();
+> 13 |     const session = await getSession();  // This might internally interact with cookies
+     |                                    ^
+  14 |
+  15 |     if (!session) {
+  16 |       return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
+Error: Route "/api/sessions" used `cookies().getAll()`. `cookies()` should be awaited before using its value. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at GET (src\app\api\sessions\route.ts:11:36)
+   9 |   try {
+  10 |     await cookies();
+> 11 |     const session = await getSession();
+     |                                    ^
+  12 |
+  13 |     if (!session) {
+  14 |       return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
+Error: Route "/api/user" used `cookies().getAll()`. `cookies()` should be awaited before using its value. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at async GET (src\app\api\user\route.ts:13:20)
+  11 |   try {
+  12 |     await cookies();
+> 13 |     const session = await getSession();  // This might internally interact with cookies
+     |                    ^
+  14 |
+  15 |     if (!session) {
+  16 |       return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
+Error: Route "/api/user" used `cookies().set('appSession', ...)`. `cookies()` should be awaited before using its value. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at async GET (src\app\api\user\route.ts:13:20)
+  11 |   try {
+  12 |     await cookies();
+> 13 |     const session = await getSession();  // This might internally interact with cookies
+     |                    ^
+  14 |
+  15 |     if (!session) {
+  16 |       return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
+ GET /api/user 200 in 2064ms
+Error: Route "/api/sessions" used `cookies().getAll()`. `cookies()` should be awaited before using its value. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at async GET (src\app\api\sessions\route.ts:11:20)
+   9 |   try {
+  10 |     await cookies();
+> 11 |     const session = await getSession();
+     |                    ^
+  12 |
+  13 |     if (!session) {
+  14 |       return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
+Error: Route "/api/sessions" used `cookies().set('appSession', ...)`. `cookies()` should be awaited before using its value. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at async GET (src\app\api\sessions\route.ts:11:20)
+   9 |   try {
+  10 |     await cookies();
+> 11 |     const session = await getSession();
+     |                    ^
+  12 |
+  13 |     if (!session) {
+  14 |       return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
+ GET /api/sessions 200 in 2259ms
+ GET /favicon.ico 200 in 1779ms
